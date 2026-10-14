@@ -1,0 +1,4 @@
+Model,Accuracy,Precision_ABNORMAL,Recall_ABNORMAL,F1_ABNORMAL
+Decision Tree,1.0,1.0,1.0,1.0
+Random Forest,1.0,1.0,1.0,1.0
+SVM,1.0,1.0,1.0,1.0

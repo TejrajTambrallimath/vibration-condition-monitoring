@@ -1,0 +1,30 @@
+__pycache__/
+*.py[cod]
+*_backup.py
+*.bak
+.DS_Store
+.env
+venv/
+.venv/
+*_backup.*
+*partial*
+__pycache__/
+# Temporary editor files
+*.swp
+*~
+
+# Temporary or incomplete recordings
+data/*partial*.csv
+data/normal_independent_test.csv
+# Unrelated and backup model files
+ml_model/motor_condition_model.pkl
+ml_model/*_backup.pkl
+
+# Old or temporary datasets
+data/normal_independent_test.csv
+data/*partial*.csv
+data/*backup*.csv
+# Archived and older experimental datasets
+data/archive/
+data/vehicle_data.csv
+data/vehicle_data_before_fault_experiments.csv

@@ -1,0 +1,26 @@
+LIVE VIBRATION CONDITION MONITORING TEST
+
+Hardware:
+Raspberry Pi 4 and MPU6050 accelerometer
+
+Machine:
+12V DC motor with rotating disc
+
+Normal condition:
+10 consecutive predictions reported NORMAL.
+
+Abnormal condition:
+10 consecutive predictions reported ABNORMAL.
+
+Model:
+Random Forest Classifier
+
+Features:
+X, Y and Z axis RMS and peak-to-peak values.
+
+Independent test:
+118 windows; observed accuracy 100%.
+
+Limitation:
+Results apply to the recorded test setup.
+Further testing is required for generalization.
