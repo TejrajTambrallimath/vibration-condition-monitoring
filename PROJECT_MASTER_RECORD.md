@@ -1,0 +1,3 @@
+# Project Master Record
+
+Authoritative project scope and verified implementation record will be added here. The approved project is **Vibration-Based Condition Monitoring of Rotating Machinery Using Embedded Systems and Machine Learning**. It uses a Raspberry Pi 4, GY-521 board marked MPU-6050, RS-775-12V DC motor, L298N driver, balanced and magnet-induced imbalanced disc conditions, six time-domain features (axis-wise RMS and peak-to-peak), Decision Tree, Random Forest and SVM comparison, grouped validation by recording, and local Random Forest inference displayed on a 16x2 LCD. Detailed dataset, configuration, validation and limitations are maintained in the project audit and will be expanded in this file.
