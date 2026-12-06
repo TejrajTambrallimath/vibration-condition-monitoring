@@ -1,51 +1,99 @@
-# Repository Status and Evidence Notes
+# Repository Status and Final Audit
 
-**Reviewed:** 2026-12-04
+**Audit date:** 2026-12-07  
+**Audit scope:** Project facts, final implementation/code, dataset/results, research literature, research gap and repository structure.
 
-## Important distinction
+## Overall assessment
 
-This repository contains earlier development iterations as well as project code and data. The approved final project record describes a later November 2026 workflow: six 30%-PWM recordings, three NORMAL and three ABNORMAL; 36,000 raw samples; 360 six-feature windows; recording-wise Leave-One-Group-Out validation; and a saved Random Forest for local inference.
+The repository now contains a clearly separated `final_implementation/` folder with the six final November 2026 recordings, final feature table, result CSVs, final model artifact and live Raspberry Pi implementation files. Earlier development files remain at the repository root and under the earlier `data/`, `results/` and `ml_model/` folders. They must continue to be labelled as earlier iterations and must not be confused with the final November workflow.
 
-The files currently visible in GitHub do not yet fully match that approved final workflow. Keep this discrepancy visible until the exact final scripts, model and dataset are uploaded and checked.
+The approved `PROJECT_MASTER_RECORD.md` remains the source of truth. `PROJECT_TECHNICAL_ANALYSIS.md` and `research/LITERATURE_REVIEW.md` provide the detailed technical and literature analyses.
 
-## Audit findings from current repository files
+## 1. Project facts and technical accuracy
 
-### Feature extraction mismatch
-The current root-level `extract_features.py`:
-- Reads `normal_clean.csv`, `normal_run2.csv`, `normal_run3.csv` and three earlier ABNORMAL recordings.
-- Computes nine features per window: RMS, standard deviation and peak-to-peak for each of X, Y and Z.
-- Writes `data/vibration_features.csv`.
+**Status: Mostly consistent; two items require confirmation.**
 
-The approved final workflow uses six recordings dated 2026-11-21 and six features (RMS and peak-to-peak for each axis). Therefore, this root-level script is an earlier development version unless separately updated and verified.
+- Project scope is correctly limited to a controlled rotating DC motor experiment: balanced disc versus magnet-induced imbalance.
+- The final workflow uses Raspberry Pi 4, GY-521 board marked MPU-6050, six time-domain features and local Random Forest inference.
+- The final dataset is six 30%-PWM recordings, 36,000 raw samples and 360 non-overlapping feature windows.
+- The 100% metrics are correctly described as preliminary results on the six-recording controlled dataset. All three classifiers tie; Random Forest is the deployed model, not the most accurate model.
+- **Sensor identity confirmation required:** the master record says board marked MPU-6050, while an earlier note reports WHO_AM_I=0x70. The current final reader does not read WHO_AM_I. Do not claim confirmed MPU-6050 silicon until this is resolved.
+- **Physical wiring confirmation required:** GPIO assignments are extracted from code and have not been independently checked against the physical wiring.
 
-### Training and model-save files
-The current `train_condition_models.py` and `save_condition_model.py` read `data/vibration_features_clean.csv`, not the final November feature dataset name documented in the master record. They use the six RMS/peak-to-peak features and recording-group Leave-One-Group-Out validation. The training script's model definitions match the recorded Decision Tree, Random Forest and SVM settings, but the exact training input file and model binary must be reconciled against the final November workflow before calling this repository snapshot fully reproducible.
+## 2. Final implementation and code
 
-### Live inference
-The current `live_condition_prediction.py` loads `ml_model/vibration_condition_model.pkl`, takes 100 readings with a 0.01-second sleep, extracts six features and displays a prediction on the LCD. It does not visibly implement the later monotonic-clock scheduling and observed-rate reporting described in the approved final workflow. Treat it as an earlier live-inference version until compared with the final project source.
+**Status: Final files present; one reproducibility fix applied.**
 
-### Earlier independent-test result
-The repository includes two October 2026 independent-test recordings and `evaluate_independent_test.py`. The existing `results/live_test_summary.txt` reports 118 independent-test windows and 100% observed accuracy. Keep this as a separate earlier experiment. Do not merge its 118 windows with the final November grouped-validation dataset or describe it as the same evaluation.
+The final folder contains:
+- `extract_final_features.py`
+- `train_final_models.py`
+- `save_final_rf_model.py`
+- `live_vibration_monitor_final.py`
+- `mpu6050/reader.py`
+- `lcd.py`
+- motor-control modules
+- the final model artifact and supporting READMEs
 
-### Result CSV
-The current `results/model_comparison.csv` reports 100% accuracy, precision, recall and F1 for Decision Tree, Random Forest and SVM. The values agree with the approved final summary, but the repository's current training input path must be reconciled before asserting that this CSV was regenerated from the six final November recordings.
+**Fix applied:** `train_final_models.py` originally wrote result files into `results/final_model_results/`, while the committed final result artefacts and setup guide use `results/`. The script now writes to `results/` so the documented outputs and generated outputs align.
 
-## Current repository contents observed
-- Python sensor acquisition, motor control, LCD, feature extraction, training, live prediction and evaluation scripts.
-- Raw and processed CSV files under `data/`.
-- A serialized model under `ml_model/`.
-- Evaluation/live-prediction artefacts under `results/` and `report/results/`.
-- Requirements and Git ignore configuration.
+**Remaining verification:** the saved model binary is present, but its internal bundle and runtime compatibility still need to be confirmed by loading it on the target Raspberry Pi with the recorded software versions. The final live script does not itself start the motor; motor control is separate.
 
-## Audit tasks before calling repository complete
-- [ ] Add the final six November recordings if permitted and not already present.
-- [ ] Add the exact final feature extraction, model training/saving and live inference scripts from the audited final project source.
-- [ ] Verify the model bundle corresponds to the final six-feature Random Forest.
-- [ ] Link each reported metric to its exact result output.
-- [ ] Label earlier experiments as development/previous experiments; do not silently delete them.
-- [ ] Add prototype photographs with captions after checking for personal information.
-- [ ] Add a verified bibliography and DOI links.
-- [ ] Check for credentials, private data and large binaries before committing.
+## 3. Dataset and experimental results
 
-## Evidence policy
-If a file cannot be inspected or does not support a claim, mark it unverified. Do not infer contents from filenames.
+**Status: Files present; result claims properly scoped.**
+
+The final folder contains the six named November recordings, `final_vibration_features.csv`, model comparison, per-model prediction files and confusion matrices. The reported result is 100% for accuracy, ABNORMAL precision, recall and F1 for Decision Tree, Random Forest and SVM.
+
+Do not merge the earlier October independent-test experiment or other 50%/70%/90% PWM observations into the six-recording final grouped-validation result. The final model comparison must remain tied to the six 30%-PWM recordings.
+
+## 4. Research papers and literature review
+
+**Status: Literature review added; the original 18-paper bibliography is not yet fully reconciled.**
+
+`research/LITERATURE_REVIEW.md` now compares six papers for which sufficient title/metadata and topical evidence are available, including the Elsevier base paper, the 2024 IEEE conference paper, the 2025 IEEE TIM paper and three additional IEEE references.
+
+The project history records a locked 18-paper IEEE selection, but recovered records contain inconsistent numbering/title details and incomplete bibliographic metadata for some entries. The list has not been silently replaced. Before manuscript submission, reconcile all 18 original entries against the saved IEEE Xplore records/PDFs and complete authors, venue, year, DOI and methods/results for each.
+
+## 5. Research gap and contribution
+
+**Status: Consistent with implementation.**
+
+The gap is framed as an implementation-oriented, controlled prototype, not a novel algorithm or first-of-its-kind architecture. The contribution is limited to three-axis acquisition, balanced/imbalanced disc experiment, six interpretable time-domain features, recording-wise model comparison and local Raspberry Pi inference.
+
+## 6. Repository structure and documentation
+
+**Status: Good separation; some final checks remain.**
+
+- Root README points to the authoritative master record and explains that earlier development files exist.
+- `final_implementation/` separates the final November workflow.
+- `PROJECT_FACTS.md`, `PROJECT_TECHNICAL_ANALYSIS.md` and `EVIDENCE_INDEX.md` provide project facts and claim-to-evidence guidance.
+- `research/` contains the base-paper analysis, two IEEE comparison records, research-gap note and literature review.
+- College report/PPT templates are intentionally not stored as project knowledge-base content.
+
+## Keep / Fix / Confirm
+
+### Keep
+- Approved project title and controlled two-condition scope.
+- Six-feature time-domain pipeline and recording-wise validation.
+- Earlier development data/code retained but clearly distinguished.
+- Conservative reporting of 100% results and limitations.
+- Research gap framed as practical implementation, not algorithmic novelty.
+
+### Fixes applied in this audit
+- Added `PROJECT_TECHNICAL_ANALYSIS.md`.
+- Added `research/LITERATURE_REVIEW.md`.
+- Corrected final model-training result output path to `final_implementation/results/`.
+- Rewrote setup instructions to distinguish OS hardware dependencies from Python requirements and to use the correct working directory.
+- Replaced this stale status document with the current audit findings.
+
+### Confirm before final academic submission
+1. Read and record the sensor WHO_AM_I value; reconcile MPU-6050 versus MPU-6500 identity.
+2. Verify physical GPIO wiring against the source-code BCM assignments and photograph the final setup.
+3. Load the saved model on the actual Raspberry Pi and record Python/scikit-learn/joblib versions.
+4. Reconcile the original locked 18 IEEE papers and complete all bibliography metadata and paper-by-paper comparison.
+5. Inspect the final hardware photographs/circuit diagram and check for unsafe or unsupported claims.
+6. If new experiments are conducted, preserve raw data and rerun recording-wise evaluation; do not overwrite the approved final dataset without change control.
+
+## Final audit conclusion
+
+The repository is now well-organized enough to support technical analysis and continued research-paper preparation. It is **not yet a fully publication-verified archive** because sensor silicon identity, on-device model loading/version compatibility, physical wiring evidence and the complete original 18-paper bibliography remain to be confirmed. No new hardware features or scope changes are recommended as part of this audit.
