@@ -20,7 +20,7 @@ from sklearn.metrics import (
 )
 
 DATA_FILE = "results/final_vibration_features.csv"
-RESULTS_DIR = "results/final_model_results"
+RESULTS_DIR = "results"
 
 os.makedirs(RESULTS_DIR, exist_ok=True)
 
