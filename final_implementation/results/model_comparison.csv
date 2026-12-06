@@ -1,0 +1,4 @@
+Model,Accuracy,Precision_ABNORMAL,Recall_ABNORMAL,F1_ABNORMAL,Mean_Fold_Accuracy,Evaluation_Time_Seconds
+Decision Tree,1.0,1.0,1.0,1.0,1.0,0.09718586500002857
+Random Forest,1.0,1.0,1.0,1.0,1.0,2.2361470390005707
+SVM,1.0,1.0,1.0,1.0,1.0,0.12940922400048294
