@@ -27,7 +27,7 @@ Broader bearing-diagnosis and deep-learning papers may be useful background, but
 |---|---|---|
 | [BASE_PAPER.md](BASE_PAPER.md) | Analyse the selected primary base paper and explain its relationship to this project | To be completed after source verification |
 | [IEEE_REFERENCES.md](IEEE_REFERENCES.md) | Maintain verified IEEE journal references and bibliographic details | To be completed after verification |
-| [LITERATURE_REVIEW.md](LITERATURE_REVIEW.md) | Compare relevant papers by problem, data, sensors, features, models, validation and limitations | To be completed |
+| [LITERATURE_REVIEW.md](LITERATURE_REVIEW.md) | Comparative review of six currently verified papers; original 18-paper list reconciliation remains pending | Draft added; bibliography reconciliation pending |
 | [RESEARCH_GAP.md](RESEARCH_GAP.md) | Derive a defensible research gap and contribution from the literature and actual implementation | To be completed |
 
 ## Reference verification rules
