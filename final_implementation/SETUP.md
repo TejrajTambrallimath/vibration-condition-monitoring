@@ -1,78 +1,93 @@
 # Setup and Execution Guide
 
-## 1. Project Overview
+## 1. Scope
 
-This project implements vibration-based condition monitoring of rotating machinery using Raspberry Pi 4, a GY-521 MPU-6050 accelerometer and machine learning.
+This folder contains the final documented Raspberry Pi vibration-monitoring workflow. Run the commands below from the `final_implementation/` directory because the scripts use relative paths.
 
-The prototype classifies the rotating machine condition as NORMAL or ABNORMAL.
-
-## 2. Hardware Requirements
+## 2. Hardware
 
 - Raspberry Pi 4
-- GY-521 MPU-6050 accelerometer module
+- GY-521 accelerometer board marked MPU-6050
 - SSF RS-775-12V DC motor
 - L298N motor driver
-- Rotating disc with balanced and unbalanced arrangements
+- Rotating disc with balanced and magnet-induced imbalanced arrangements
 - 16×2 LCD
-- Appropriate power supplies
+- Separate motor and Raspberry Pi power supplies
 
-## 3. Software Requirements
+Check the approved `../PROJECT_MASTER_RECORD.md` for the GPIO assignments and supply details. Those pin assignments come from source code and are not a substitute for checking the physical wiring. Secure the rotating disc and magnets before operating the motor.
 
-- Raspberry Pi OS
-- Python 3
-- NumPy
-- Pandas
-- Scikit-learn
-- Joblib
-- Raspberry Pi GPIO library
-- SMBus/I2C support
+## 3. Raspberry Pi system dependencies
 
-Refer to `requirements.txt` for the Python package dependencies.
+Enable I²C using Raspberry Pi configuration. Install the OS-level GPIO and SMBus packages:
 
-## 4. Raspberry Pi Configuration
+```bash
+sudo apt update
+sudo apt install -y python3-smbus python3-rpi.gpio python3-venv
+```
 
-1. Enable the I2C interface on Raspberry Pi.
-2. Connect the MPU-6050 module using the I2C interface.
-3. Install the required Python packages.
-4. Ensure the Raspberry Pi GPIO and SMBus libraries are available.
+Create an environment that can access the Raspberry Pi's OS-provided hardware modules:
 
-The exact operating-system and Python versions should be recorded when preparing a reproducible installation.
+```bash
+cd final_implementation
+python3 -m venv --system-site-packages .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
 
-## 5. Feature Extraction
+The Python requirements file covers NumPy, pandas, scikit-learn and joblib. The `smbus` and `RPi.GPIO` imports are supplied by Raspberry Pi OS packages above.
 
-Run `extract_final_features.py` to process the six final vibration recordings.
+Record the actual Raspberry Pi OS, Python, NumPy, pandas, scikit-learn and joblib versions used for a reproducible run. The model is a joblib/pickle artifact and package-version compatibility should be checked on the target Pi.
 
-The script divides the recordings into windows of 100 samples and extracts RMS and peak-to-peak features for all three axes.
+## 4. Final data and feature extraction
 
-The output is stored in:
+The six final 30%-PWM recordings are stored in `recordings/`. Run:
 
-`results/final_vibration_features.csv`
+```bash
+python extract_final_features.py
+```
 
-## 6. Model Training and Evaluation
+This creates `results/final_vibration_features.csv`. It divides each recording into non-overlapping 100-sample windows and calculates six time-domain features: X/Y/Z RMS and peak-to-peak.
 
-Run `train_final_models.py` to compare:
+## 5. Model comparison
 
-- Decision Tree
-- Random Forest
-- Support Vector Machine
+Run:
 
-The evaluation uses recording-wise Leave-One-Group-Out validation.
+```bash
+python train_final_models.py
+```
 
-Run `save_final_rf_model.py` to save the final Random Forest model.
+This compares Decision Tree, Random Forest and RBF-SVM using Leave-One-Group-Out validation, with recording filename as the group. The script writes its comparison, per-model predictions and confusion matrices directly to `results/`.
 
-## 7. Live Monitoring
+The committed `results/model_comparison.csv` is the reported comparison artifact. Re-running the script will replace the corresponding generated result files and the measured evaluation-time values may differ.
 
-Run `live_vibration_monitor_final.py` on the Raspberry Pi after configuring the sensor, LCD and motor-control hardware.
+## 6. Save the deployed Random Forest
 
-The program acquires vibration samples, extracts the six statistical features and predicts the machine condition using the saved Random Forest model.
+Run:
 
-The result is displayed on the LCD and terminal.
+```bash
+python save_final_rf_model.py
+```
 
-## 8. Important Notes
+This refits the configured Random Forest on all final feature windows and saves `ml_model/final_vibration_condition_rf.pkl`. This full-data fit is for deployment; it is not a separate test result.
 
-- The final experimental dataset contains six recordings collected at 30% PWM.
-- NORMAL represents the balanced rotating-disc condition.
-- ABNORMAL represents the deliberately unbalanced rotating-disc condition.
-- The reported evaluation results apply to the controlled experimental dataset.
-- The saved model may depend on the Scikit-learn version used during training. Record and verify software versions before reproducing the experiment.
-- Check hardware connections and motor safety before running the prototype.
+## 7. Live monitoring
+
+After checking the sensor, LCD and motor wiring, start the motor using the separately verified motor-control procedure, then run:
+
+```bash
+python live_vibration_monitor_final.py
+```
+
+The live script acquires 100 samples per window, calculates the same six features, loads the saved model and displays NORMAL/ABNORMAL on the terminal and LCD. Its 100 Hz value is a sampling target; observed intervals can vary.
+
+Stop the monitor with Ctrl+C. Confirm that the motor is stopped safely using the project's motor-control procedure.
+
+## 8. Important interpretation limits
+
+- The final evaluation uses six recordings: three NORMAL and three ABNORMAL, collected at 30% PWM.
+- NORMAL is the balanced disc; ABNORMAL is the magnet-induced imbalanced disc.
+- The reported 100% metrics apply only to this small controlled dataset.
+- RPM was not measured; PWM duty is not RPM.
+- No reference vibration-instrument calibration, systematic multi-speed test, inference-latency benchmark or long-duration uptime test is documented.
+- The sensor PCB marking is recorded as GY-521/MPU-6050; silicon identity has not been independently verified.
