@@ -1,50 +1,74 @@
-# Final Implementation File Index
+# Final Implementation Index
 
-This index identifies the final implementation files located in the project audit archive. It is a transfer checklist, not a claim that all files have already been committed to this GitHub repository.
+**Status:** Current GitHub inventory guide  
+**Canonical directory:** `final_implementation/`  
+**Last reviewed:** 2026-12-07
 
-## Approved final code files in the audit archive
+This index describes the final implementation files that are already present in this GitHub repository. It replaces the earlier transfer-checklist wording, which incorrectly implied that the files had not yet been committed.
 
-| Role | Archive path | Purpose |
-|---|---|---|
-| Feature extraction | `vibration/extract_final_features.py` | Builds six statistical features from the six final recordings |
-| Model comparison | `vibration/train_final_models.py` | Compares Decision Tree, Random Forest and SVM using Leave-One-Group-Out by recording |
-| Final model export | `vibration/save_final_rf_model.py` | Fits and saves the final Random Forest bundle |
-| Live monitor | `vibration/live_vibration_monitor_final.py` | Samples on Raspberry Pi, computes six features, predicts and updates LCD |
-| Sensor reader | `vibration/mpu6050/reader.py` | I²C accelerometer setup and three-axis acquisition |
-| LCD driver | `vibration/lcd.py` | Direct GPIO 4-bit 16×2 LCD driver |
+## Final code and documentation
+
+| Path | Purpose |
+|---|---|
+| `final_implementation/README.md` | Final implementation overview |
+| `final_implementation/ARCHITECTURE.md` | System architecture and working flow |
+| `final_implementation/SETUP.md` | Setup and reproducibility instructions |
+| `final_implementation/requirements.txt` | Python package requirements |
+| `final_implementation/extract_final_features.py` | Extracts six features from the six final recordings |
+| `final_implementation/train_final_models.py` | Compares Decision Tree, Random Forest and SVM using Leave-One-Group-Out validation |
+| `final_implementation/save_final_rf_model.py` | Fits and saves the final Random Forest model |
+| `final_implementation/live_vibration_monitor_final.py` | Live Raspberry Pi inference and display |
+| `final_implementation/mpu6050/reader.py` | I²C accelerometer setup and three-axis acquisition |
+| `final_implementation/lcd.py` | Direct GPIO 4-bit 16×2 LCD driver |
+| `final_implementation/motor/controller.py`, `motor/motor.py` | Motor-control modules |
 
 ## Final training recordings
 
-The archive contains these six 30%-PWM recordings, each with 6,000 data rows plus a header:
+Stored in `final_implementation/recordings/`:
 
 **NORMAL**
-- `vibration/recordings/NORMAL_30PWM_20261121_011412.csv`
-- `vibration/recordings/NORMAL_30PWM_20261121_011842.csv`
-- `vibration/recordings/NORMAL_30PWM_20261121_012144.csv`
+- `NORMAL_30PWM_20261121_011412.csv`
+- `NORMAL_30PWM_20261121_011842.csv`
+- `NORMAL_30PWM_20261121_012144.csv`
 
 **ABNORMAL**
-- `vibration/recordings/ABNORMAL_30PWM_20261121_013804.csv`
-- `vibration/recordings/ABNORMAL_30PWM_20261121_014105.csv`
-- `vibration/recordings/ABNORMAL_30PWM_20261121_014351.csv`
+- `ABNORMAL_30PWM_20261121_013804.csv`
+- `ABNORMAL_30PWM_20261121_014105.csv`
+- `ABNORMAL_30PWM_20261121_014351.csv`
 
-## Final result artefacts in the archive
+Each recording contains 6,000 samples. Total: 36,000 raw samples.
 
-- `vibration/results/final_vibration_features.csv`
-- `vibration/results/final_model_results/model_comparison.csv`
-- Per-model prediction CSVs and confusion-matrix CSVs in `vibration/results/final_model_results/`
-- `vibration/ml_model/final_vibration_condition_rf.pkl`
+## Final result artefacts
 
-## Important transfer status
+Stored in `final_implementation/results/`:
+- `final_vibration_features.csv`
+- `model_comparison.csv`
+- Per-model prediction CSVs
+- Confusion-matrix CSVs
 
-The archive has been inspected and these paths have been identified. The exact contents have not yet been transferred into this GitHub repository by this index commit. Do not treat a file as uploaded merely because its path appears here.
+The final feature dataset contains 360 windows, six features per window, 180 NORMAL and 180 ABNORMAL.
 
-The model `.pkl` is a binary file. It should be uploaded through a binary-safe Git workflow or Git LFS, not converted into text. Before committing, verify the model bundle matches the six feature names and the final feature dataset.
+## Saved model
 
-## Reproducibility checks before release
+Stored in `final_implementation/ml_model/final_vibration_condition_rf.pkl`.
 
-1. Run feature extraction from the six raw recordings and compare the generated feature CSV with the archived final feature CSV.
-2. Re-run grouped model evaluation and compare its metrics with the archived comparison CSV.
-3. Confirm the final model bundle feature order and class labels.
-4. Confirm live inference uses the same preprocessing and feature order as training.
-5. Record dependency versions and Raspberry Pi OS/Python versions if available.
-6. Keep the October independent-test results separate from the November grouped-validation results.
+The binary model artifact is present in the repository. Loading and compatibility on the actual Raspberry Pi with recorded software versions remains a verification task.
+
+## Figures and photographs
+
+- `final_implementation/diagrams/` — approved technical diagram assets should be uploaded here; see its README.
+- `final_implementation/hardware_photos/` — genuine photographs of the assembled prototype; awaiting user uploads.
+- `final_implementation/circuit_diagrams/` — final hardware connection diagram and editable source; physical wiring verification remains pending.
+
+## Validation and scope reminders
+
+- The six final recordings are from 2026-11-21 at 30% PWM.
+- Window size is 100 samples, non-overlapping.
+- Validation is Leave-One-Group-Out by original recording filename.
+- All three compared models tied at 100% on this controlled dataset.
+- Random Forest was selected for live inference, not because it outperformed the other models.
+- The results do not establish generalisation to other machines, operating speeds, fault types or industrial settings.
+
+## Legacy files
+
+Earlier root-level scripts, datasets, result tables and model artifacts outside `final_implementation/` are development history unless the [File Authority Index](FILE_AUTHORITY_INDEX.md) explicitly reclassifies them. Do not substitute them for the canonical final files.
