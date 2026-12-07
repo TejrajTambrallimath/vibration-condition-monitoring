@@ -1,61 +1,61 @@
 # Vibration-Based Condition Monitoring of Rotating Machinery Using Embedded Systems and Machine Learning
 
-A Raspberry Pi 4-based experimental prototype that monitors three-axis vibration from a rotating DC motor and classifies the observed operating condition as **NORMAL** or **ABNORMAL** using machine-learning models.
+A Raspberry Pi 4-based experimental prototype that monitors three-axis vibration from a rotating DC motor and classifies two controlled operating conditions as **NORMAL** or **ABNORMAL** using machine-learning models.
 
-> **Authoritative project scope:** This repository documents a controlled rotating-machinery experiment. NORMAL represents the balanced rotating-disc arrangement; ABNORMAL represents an intentionally imbalanced disc created by attaching magnets. It is not a complete vehicle diagnostic system and does not estimate remaining useful life or predict the time of future failure.
+> **Approved scope:** NORMAL is a balanced rotating-disc arrangement; ABNORMAL is an intentionally imbalanced disc created by attaching magnets. This is a controlled rotating-machinery experiment, not a complete vehicle diagnostic system. It does not estimate remaining useful life or predict future failure time.
 
-## Start here
+## Start here — especially for AI report generation
 
-1. [Project Master Record](PROJECT_MASTER_RECORD.md) — authoritative description of the approved project and verified implementation.
-2. [AI Context Guide](AI_CONTEXT.md) — instructions for AI tools preparing reports, papers, presentations and viva material from this repository.
-3. [Repository Status and Evidence Notes](REPOSITORY_STATUS.md) — distinguishes the approved final project record from older code/data iterations currently present in this repository.
+Follow this order:
+1. [Project Master Record](PROJECT_MASTER_RECORD.md) — single source of truth for approved scope and implementation facts.
+2. [File Authority Index](FILE_AUTHORITY_INDEX.md) — identifies final, supporting, legacy and unverified files.
+3. [Report Generation Guide](REPORT_GENERATION_GUIDE.md) — instructions for another AI to generate an accurate project report from this repository.
+4. [AI Context Guide](AI_CONTEXT.md) — concise rules for AI assistants.
+5. [Repository Status](REPOSITORY_STATUS.md) — known verification gaps.
+
+## Which files are final?
+
+- **Canonical final implementation:** [`final_implementation/`](final_implementation/README.md)
+- **Research library:** [`research/`](research/README.md)
+- **Earlier development files:** retained for history; treat as LEGACY unless the [File Authority Index](FILE_AUTHORITY_INDEX.md) explicitly says otherwise.
+- **Actual hardware photographs:** upload genuine project photographs to [`final_implementation/hardware_photos/`](final_implementation/hardware_photos/README.md).
+- **Approved circuit diagrams:** store in [`final_implementation/circuit_diagrams/`](final_implementation/circuit_diagrams/README.md).
+- **Technical diagrams:** store approved figures in [`final_implementation/diagrams/`](final_implementation/diagrams/README.md).
+
+Do not assume a file is final merely because it is in the repository. Do not use older root-level scripts, datasets or model files as final evidence without checking their classification.
 
 ## Project at a glance
 
-- **Processing platform:** Raspberry Pi 4
-- **Vibration sensor module:** GY-521 board marked MPU-6050
-- **Machine:** SSF RS-775-12V DC motor
-- **Motor driver:** L298N
-- **Experimental conditions:** balanced disc (NORMAL) and magnet-induced imbalance (ABNORMAL)
-- **Signal axes:** X, Y and Z acceleration
-- **Features:** per-axis RMS and peak-to-peak values (six time-domain features)
-- **Models compared:** Decision Tree, Random Forest and Support Vector Machine (SVM)
-- **Live output:** local prediction displayed on a 16×2 LCD
+- Processing platform: Raspberry Pi 4
+- Sensor module: GY-521 board marked MPU-6050
+- Machine: SSF RS-775-12V DC motor
+- Motor driver: L298N
+- Conditions: balanced disc (NORMAL) and magnet-induced imbalance (ABNORMAL)
+- Signal axes: X, Y and Z acceleration
+- Features: per-axis RMS and peak-to-peak (six time-domain features)
+- Models compared: Decision Tree, Random Forest and SVM
+- Live output: local prediction on 16×2 LCD and Raspberry Pi terminal
 
-## High-level workflow
+## Final dataset and reported evaluation
 
-1. Acquire three-axis accelerometer readings on the Raspberry Pi over I²C.
-2. Record timestamped vibration samples.
-3. Divide recordings into non-overlapping windows of 100 samples.
-4. Extract RMS and peak-to-peak features for each axis.
-5. Compare Decision Tree, Random Forest and SVM using recording-wise validation.
-6. Use the saved Random Forest model for local live inference and show NORMAL/ABNORMAL on the LCD.
+The approved final dataset consists of six recordings collected on 2026-11-21 at 30% PWM: three NORMAL and three ABNORMAL. Each recording contains 6,000 samples (approximately 60 seconds), giving 36,000 raw samples. Non-overlapping 100-sample windows produce 360 feature windows: 180 per class.
 
-## Verified final dataset and evaluation summary
+Leave-One-Group-Out validation uses original recording filename as the group. Reported accuracy, precision, recall and F1-score are 100% for all three models on this collected controlled dataset. All three models tied; Random Forest was selected for the live implementation, not because it achieved higher validation accuracy.
 
-The approved final project record describes six recordings collected at a 30% motor PWM setting: three NORMAL and three ABNORMAL. Each recording contains 6,000 samples (approximately 60 seconds), giving 36,000 raw samples. With 100-sample non-overlapping windows, the feature dataset contains 360 windows: 180 per class.
+These results are limited to six independent recordings, three per class, at one PWM setting. They do not establish generalisation to other motors, machines, speeds, faults or industrial environments.
 
-The final model comparison used Leave-One-Group-Out validation with recording filename as the group. The reported accuracy, precision, recall and F1-score were 100% for Decision Tree, Random Forest and SVM on these six controlled recordings. All three models tied; Random Forest was selected for the saved live-inference implementation, not because it had a higher validation accuracy.
+## Research
 
-**Interpretation:** These results apply to this small, controlled experimental dataset. There are only three independent recordings per class, so the results do not establish generalisation to other motors, machines, speeds, fault types or industrial environments.
-
-## Hardware and software
-
-See [PROJECT_MASTER_RECORD.md](PROJECT_MASTER_RECORD.md) for the approved hardware list, source-code GPIO assignments, sensor configuration, feature definitions and known limitations. The Python source files and supporting data already in this repository include development iterations; consult [REPOSITORY_STATUS.md](REPOSITORY_STATUS.md) before treating any particular script or result file as the final November 2026 implementation.
+The [research library](research/README.md) contains the base-paper analysis and literature comparisons. The current literature review has six sufficiently verified papers. The historical locked 18-paper list has not yet been fully reconciled against all original PDFs/DOIs; do not describe it as a complete verified bibliography.
 
 ## Reproducibility and responsible use
 
-- Do not describe this controlled imbalance experiment as comprehensive vehicle-health diagnosis.
-- Do not call the classifier predictive maintenance or remaining-useful-life prediction.
-- Do not claim that 100% validation accuracy proves universal or industrial performance.
 - Preserve raw recordings separately from processed features.
-- Record future changes to hardware, code, datasets, model parameters and validation procedures.
-- Do not commit passwords, API keys, private credentials or copyrighted papers that you are not permitted to redistribute.
+- Do not call PWM duty a measured RPM.
+- Do not claim perfectly uniform sampling.
+- Do not claim calibration against a reference vibration instrument.
+- Do not claim universal or industrial performance from the 100% grouped-validation result.
+- Do not invent hardware connections, test outcomes, citations or benchmarks.
+- Keep sensor identity and physical wiring verification limitations visible.
+- Do not commit credentials or copyrighted papers without permission.
 
-## Repository contents
-
-The repository currently contains Python acquisition, motor/LCD control, feature extraction, model training and evaluation scripts, plus datasets and result artefacts. Some files reflect earlier development stages. The repository status document identifies this distinction and should be updated whenever the final verified implementation files are added.
-
-## Citation and academic use
-
-Use the project title and implementation facts in the Project Master Record. Cite external research papers using their verified bibliographic records and DOI links; a GitHub copy of this project is not a substitute for citing the original research literature.
