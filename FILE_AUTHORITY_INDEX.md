@@ -76,14 +76,14 @@ The canonical final dataset contains six recordings (three NORMAL, three ABNORMA
 
 | Path | Status | Use |
 |---|---|---|
-| `research/BASE_PAPER.md` | SUPPORTING | Primary base-paper analysis; verify paper claims against the original source |
+| `research/SELECTED_18_PAPERS_REGISTER.md` | SUPPORTING / bibliography register | Recovered locked 18-paper list; DOI/source links included where verified; not a full-text PDF collection and some metadata remains unverified |\n| `research/BASE_PAPER.md` | SUPPORTING | Primary base-paper analysis; verify paper claims against the original source |
 | `research/IEEE_COMPARISON_01.md` | SUPPORTING | IEEE conference comparison |
 | `research/IEEE_COMPARISON_02.md` | SUPPORTING | IEEE journal comparison |
 | `research/LITERATURE_REVIEW.md` | SUPPORTING / draft | Current comparison of six sufficiently verified papers; not a complete verified 18-paper bibliography |
 | `research/RESEARCH_GAP_AND_CONTRIBUTION.md` | SUPPORTING | Defensible research gap and contribution |
 | `research/README.md` | AUTHORITATIVE instructions | Research verification and use rules |
 
-**Important:** The previously locked 18-paper list has not yet been fully reconciled against all original PDFs/DOIs. Do not claim the bibliography is complete.
+**Important:** The previously locked 18-paper selection is now preserved in `research/SELECTED_18_PAPERS_REGISTER.md`. Several entries still require metadata/DOI confirmation, and the original full-text PDFs were not present in the repository. Do not claim all 18 full texts have been uploaded or fully reviewed.
 
 ## Legacy / earlier development material
 
