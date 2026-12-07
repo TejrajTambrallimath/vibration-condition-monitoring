@@ -41,7 +41,7 @@
 | `PROJECT_TECHNICAL_ANALYSIS.md` | SUPPORTING | Technical analysis and interpretation |
 | `EVIDENCE_INDEX.md` | SUPPORTING | Claim-to-evidence mapping |
 | `REPOSITORY_STATUS.md` | AUTHORITATIVE status record | Known gaps, verification status and audit history |
-| `AI_CONTEXT.md` | AUTHORITATIVE instructions | Rules for AI assistants using this repository |
+| `AI_CONTEXT.md` | AUTHORITATIVE instructions | Rules for AI assistants using the repository |
 | `REPORT_GENERATION_GUIDE.md` | AUTHORITATIVE instructions | Rules and workflow for producing academic documents |
 
 ## Final implementation — canonical directory
@@ -66,9 +66,9 @@ All paths below are relative to `final_implementation/`.
 | `results/model_comparison.csv` | FINAL | Final grouped-validation comparison |
 | `results/*predictions*.csv`, `results/*confusion*.csv` | FINAL | Per-model validation evidence |
 | `ml_model/final_vibration_condition_rf.pkl` | FINAL | Model artifact intended for live inference; target-Pi loading compatibility remains to be verified |
-| `diagrams/` | PENDING FINAL ASSETS | Store approved diagrams only; do not treat README placeholders as images |
-| `hardware_photos/` | PENDING USER UPLOADS | Store genuine photographs of the assembled prototype |
-| `circuit_diagrams/` | PENDING VERIFIED ASSETS | Store final connection diagram and, if available, editable source |
+| `diagrams/*.png` | SUPPORTING / DRAFT | Five explanatory PNG diagrams; hardware interfacing diagram is not a verified wiring schematic |
+| `hardware_photos/*.jpeg` | SUPPORTING | Six genuine user-supplied photographs of the prototype and LCD outputs; not proof of every electrical connection or performance metric |
+| `circuit_diagrams/` | PENDING VERIFIED ASSETS | Store final connection diagram and, if available, editable source after physical wiring verification |
 
 The canonical final dataset contains six recordings (three NORMAL, three ABNORMAL), 6,000 samples each, 36,000 raw samples total. Non-overlapping 100-sample windows yield 360 feature windows (180 per class).
 
@@ -97,8 +97,8 @@ Do not delete or relocate legacy files merely to make the repository look clean.
 
 1. MPU-6050 silicon identity: board marking is GY-521/MPU-6050; an earlier WHO_AM_I note conflicts and the final reader does not verify identity.
 2. Physical GPIO/power wiring: software pin assignments are known, but complete physical wiring must be checked against the assembled hardware.
-3. Model artifact: saved file exists; loading/compatibility on the actual Raspberry Pi and exact package versions remain to be tested and recorded.
-4. Hardware photographs and final circuit diagram: awaiting user upload/physical verification.
+3. Model artifact: saved file exists; loading/compatibility on the actual Raspberry Pi and exact package versions remain to be tested.
+4. Hardware interfacing diagram: uploaded explanatory draft must be checked against the physical wiring before it is called a verified circuit schematic.
 5. Original 18-paper bibliography: complete author/venue/DOI and paper-content reconciliation remains pending.
 
 ## Rule for changing a classification
